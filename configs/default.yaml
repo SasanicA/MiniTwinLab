@@ -1,0 +1,33 @@
+# Default MiniTwinLab experiment.
+# These values reproduce the numbers quoted in the README on a typical CPU run.
+# Anything you leave out here falls back to the defaults in minitwin/config.py.
+
+name: minitwin_default
+seed: 42
+output_dir: outputs
+
+data:
+  n_patients: 1200
+  train_frac: 0.70
+  val_frac: 0.15
+  min_visits: 4
+  max_visits: 12
+
+model:
+  d_model: 96
+  n_heads: 4
+  n_layers: 2
+  dropout: 0.2
+
+train:
+  epochs: 25
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 6
+  mc_samples: 30
+  baseline_model: random_forest   # or logistic_regression
+  device: auto                    # auto, cpu, or cuda
+  pretrain: false                 # set true (or pass --pretrain) for masked pretraining
+  pretrain_epochs: 10
+  pretrain_mask_ratio: 0.5
